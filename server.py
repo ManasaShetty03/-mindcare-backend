@@ -88,21 +88,8 @@ def create_app():
             logger.error(f"Analysis error: {str(e)}")
             return jsonify({"error": "Analysis failed"}), 500
     
-    # Determine frontend dist path
-    current_dir = Path(__file__).parent
-    frontend_dist_path = current_dir.parent / "frontend" / "dist"
-    
-    # Serve frontend static files
-    @app.route("/", defaults={"path": ""})
-    @app.route("/<path:path>")
-    def serve_frontend(path):
-        try:
-            if path and (frontend_dist_path / path).exists():
-                return send_from_directory(frontend_dist_path, path)
-            else:
-                return send_file(frontend_dist_path / "index.html")
-        except FileNotFoundError:
-            return jsonify({"error": "Frontend not built"}), 404
+    # Backend serves only API endpoints
+    # Frontend is deployed separately on Vercel
     
     # Error handlers
     @app.errorhandler(404)
